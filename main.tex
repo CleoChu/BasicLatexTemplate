@@ -1,0 +1,91 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}   % For UTF-8 encoding
+\usepackage[T1]{fontenc}      % Better font encoding
+\usepackage[sorting=none,style=numeric-comp]{biblatex}  % For bibliography management
+
+\usepackage{lmodern}          % Improved font rendering
+\usepackage{amsmath, amssymb} % Math packages
+\usepackage{array}            % Extended options for column formats
+\usepackage{booktabs}         % Enhances the quality of tables
+\usepackage{caption}          % For caption spacing 
+\usepackage{enumitem}         % Custom enumeration items
+\usepackage{graphicx}         % For including images
+\usepackage{hyperref}         % Clickable links
+\usepackage{markdown}         % For including markdown notes
+\usepackage{pifont}           % More characters and symbols
+\usepackage{siunitx}          % Nice SI unit formatting
+\usepackage{tabularx}         % Better tables
+\usepackage{tikz}             % Drawing things 
+\usepackage{titling}          % Make document properties available permanently
+\usepackage{xcolor}           % For color definitions
+
+
+% --- Document Properties ---
+\title{The Title}
+\author{The Author}
+\date{\today}
+
+% --- Geometry Setup ---
+\usepackage{geometry}         % Page layout
+\geometry{
+top=1.65cm,
+bottom=2cm, 
+left=2.5cm, 
+right=2.5cm,
+headheight=1.25cm,
+headsep=11pt,
+footskip=0.92cm,
+}
+%\setlength{\headheight}{14.5pt}
+
+% --- Page Setup ---
+\usepackage{fancyhdr}         % Custom headers/footers
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\theauthor}
+\chead{\fourpointstar}
+\rhead{\thetitle}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+
+% --- Custom Defs ---
+\input{defs}
+
+% --- Additional Settings ---
+\setcounter{secnumdepth}{0}   % turn off section numbering 
+\hypersetup{                  % set href styling
+    colorlinks=true,
+    linkcolor=kingblue,
+    urlcolor=kingblue,
+    citecolor=kingblue
+}
+\setlist[itemize]{label=\small\fourpointstar}
+% \captionsetup[table]{skip=6pt}  % add spacing between caption and table
+
+\sisetup{
+    group-four-digits = true,   % split numbers into groups of three 
+    group-separator = {,}       % separator symbol between groups
+}
+
+
+% --- Bibliography Setup ---
+\addbibresource{references.bib}
+
+\begin{document}
+
+\thispagestyle{titlepage}
+\vspace*{5pt}  % template header spacing
+\begin{center}
+{\huge \thetitle}
+\end{center}
+
+\input{content}
+
+% --- References ---
+\clearpage
+\printbibliography
+
+\end{document}
